@@ -129,4 +129,12 @@
   .tb-bar, .tb-tab img, .tb-inner, .tb-logout, .tb-logout::before, .tb-logout i { transition: none; }
 }
 
-@media (max-width: 1023px) { .tb-inner { padding-left: 62px; } }
+@media (max-width: 1023px) {
+  .tb-bar { border-radius: 0 0 18px 18px; }
+  .tb-inner { padding-left: 62px; }
+}
+@media (max-width: 479px) {
+  .tb-inner { padding-left: 58px; padding-right: .75rem; gap: .5rem; }
+  .tb-user { font-size: 12px; }
+  .tb-logout { padding: 5px 12px; font-size: 12px; gap: 6px; }
+}

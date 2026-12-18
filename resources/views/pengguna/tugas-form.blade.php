@@ -12,7 +12,7 @@
         $statusAwal = old('status', $tugas->status ?? 'Belum Dikerjakan');
     @endphp
 
-    <div class="mx-auto max-w-6xl px-4 py-8"
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8"
          x-data="formTugas({
              tags: @js($tagAwal),
              prioritas: @js($prioritasAwal),
@@ -21,10 +21,10 @@
              urlSaran: @js(route('tugas.tinjau')),
          })">
 
-        <h1 class="font-head text-3xl font-bold">{{ $ubah ? 'Ubah' : 'Tambah' }} Tugas{{ $tinjau ? ': Tinjau Saran AI' : '' }}</h1>
+        <h1 class="font-head text-2xl font-bold sm:text-3xl">{{ $ubah ? 'Ubah' : 'Tambah' }} Tugas{{ $tinjau ? ': Tinjau Saran AI' : '' }}</h1>
 
-        <div class="mt-5 grid gap-5 {{ $saran ? 'lg:grid-cols-2' : 'mx-auto max-w-2xl' }}"
-             :class="{ 'lg:grid-cols-2': saranBuka, 'mx-auto max-w-2xl': !saranBuka }">
+        <div class="mt-5 grid gap-5 {{ $saran ? 'xl:grid-cols-2' : 'mx-auto max-w-2xl' }}"
+             :class="{ 'xl:grid-cols-2': saranBuka, 'mx-auto max-w-2xl': !saranBuka }">
 
             {{-- ============ KOLOM KIRI: FORM ============ --}}
             <form method="POST" action="{{ $ubah ? route('tugas.perbarui', $tugas->id) : route('tugas.simpan') }}"
@@ -42,13 +42,13 @@
                 </div>
 
                 <div class="grid gap-3 sm:grid-cols-2">
-                    <div>
+                    <div class="min-w-0">
                         <label class="lb">Mata kuliah (wajib, maksimal 100 karakter)</label>
                         <input name="matkul" x-ref="matkul" class="inp @error('matkul') !border-warn @enderror"
                                placeholder="Nama mata kuliah" value="{{ old('matkul', $tugas->matkul ?? '') }}">
                         @error('matkul') <p class="er">{{ $message }}</p> @enderror
                     </div>
-                    <div>
+                    <div class="min-w-0">
                         <label class="lb">Deadline, WIB (wajib)</label>
                         <input type="datetime-local" name="deadline" x-model="deadline"
                                class="inp @error('deadline') !border-warn @enderror">
@@ -103,7 +103,7 @@
                                 <button type="button" class="ml-1" @click="tags.splice(i, 1)">×</button>
                             </span>
                         </template>
-                        <input class="min-w-[8rem] flex-1 bg-transparent outline-none" placeholder="Ketik tag lalu Enter"
+                        <input class="min-w-[6rem] flex-1 bg-transparent outline-none" placeholder="Ketik tag lalu Enter"
                                x-model="tagBaru" @keydown.enter.prevent="tambahTag()">
                     </div>
 
@@ -115,13 +115,13 @@
                     @error('tag') <p class="er">{{ $message }}</p> @enderror
                     @error('tag.*') <p class="er">{{ $message }}</p> @enderror
 
-                    <div class="mt-2 flex items-center gap-3">
+                    <div class="mt-2 flex flex-wrap items-center gap-2 sm:gap-3">
                         <button type="button" class="btn !py-1 text-xs" @click="mintaSaran()">Saran Tag AI</button>
                         <span class="text-xs text-mu"><span x-text="tags.length"></span> dari 5 tag terpakai</span>
                     </div>
                 </div>
 
-                <div class="flex gap-2">
+                <div class="flex flex-wrap gap-2">
                     <button type="submit" class="btn bp">{{ $tinjau ? 'Simpan Tugas' : 'Simpan' }}</button>
                     <a href="{{ route('tugas.index') }}" class="btn">Batal</a>
                 </div>
@@ -131,7 +131,7 @@
             {{-- ============ KOLOM KANAN: TINJAU SARAN AI ============ --}}
             @if ($saran)
                 <div class="card space-y-4 !border-2 !border-br" x-show="saranBuka" x-cloak>
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <h2 class="font-bold">Tinjau saran</h2>
                         <span class="text-xs text-mu">Sumber:
                             @if ($saran['ai'])
@@ -169,10 +169,10 @@
                             @endforeach
                         </select>
                         <label class="lb mt-3">Alasan (maksimal 200 karakter)</label>
-                        <div class="inp !bg-soft">{{ $saran['r'] }}</div>
+                        <div class="inp !bg-soft break-words">{{ $saran['r'] }}</div>
                     </div>
 
-                    <div class="flex gap-2">
+                    <div class="flex flex-wrap gap-2">
                         <button type="button" class="btn bp" @click="terima()">Terima</button>
                         <button type="button" class="btn" @click="edit = true">Edit</button>
                         <button type="button" class="btn" @click="saranBuka = false">Tolak</button>

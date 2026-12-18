@@ -40,7 +40,7 @@
         $matkulBelum = $perMatkul->map(fn ($j, $m) => ['nama' => $m, 'jumlah' => $j])->values();
     @endphp
 
-    <div class="mx-auto max-w-6xl px-4 py-8"
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8"
          x-data="{
              ringkasan: false,
              memuatRingkasan: false,
@@ -78,8 +78,8 @@
          }"
          @keydown.escape.window="info = null">
 
-        <div class="flex items-center justify-between">
-            <h1 class="font-head text-3xl font-bold">Dashboard</h1>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1 class="font-head text-2xl font-bold sm:text-3xl">Dashboard</h1>
             <button type="button" class="btn bp" onclick="window.dispatchEvent(new CustomEvent('tugas-tambah'))">+ Tambah Tugas</button>
         </div>
 
@@ -88,19 +88,19 @@
         @endif
 
         {{-- Kartu statistik (klik untuk melihat rinciannya) --}}
-        <div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-5">
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
             @foreach ($statistik as $s)
                 <button type="button" @click="info = '{{ $s['key'] }}'"
-                        class="card group !p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                        class="card group !p-3.5 text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:!p-4 {{ $loop->last ? 'col-span-2 sm:col-span-1' : '' }}"
                         aria-label="Lihat rincian {{ $s['label'] }}">
-                    <p class="flex items-center justify-between text-xs text-mu">{{ $s['label'] }}
-                        <i class="ti ti-arrow-up-right opacity-0 transition group-hover:opacity-100"></i></p>
-                    <p class="mt-1 font-head text-4xl font-bold {{ $s['kelas'] }}">{{ $s['angka'] }}</p>
+                    <p class="flex items-center justify-between gap-2 text-xs text-mu">{{ $s['label'] }}
+                        <i class="ti ti-arrow-up-right shrink-0 opacity-0 transition group-hover:opacity-100"></i></p>
+                    <p class="mt-1 font-head text-3xl font-bold sm:text-4xl {{ $s['kelas'] }}">{{ $s['angka'] }}</p>
                 </button>
             @endforeach
         </div>
 
-        <div class="mt-4 grid gap-4 md:grid-cols-2">
+        <div class="mt-4 grid gap-4 lg:grid-cols-2">
             {{-- Pie chart: jumlah tugas per prioritas --}}
             <div class="card">
                 <h2 class="font-bold">Jumlah tugas per prioritas</h2>
@@ -108,8 +108,8 @@
                 @if ($totalP === 0)
                     <p class="py-6 text-sm text-mu">Belum ada tugas untuk ditampilkan.</p>
                 @else
-                    <div class="mt-3 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-                        <div class="relative h-44 w-44 shrink-0">
+                    <div class="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 xl:gap-x-8">
+                        <div class="relative h-36 w-36 shrink-0 sm:h-44 sm:w-44">
                             <svg viewBox="0 0 200 200" class="h-full w-full overflow-visible" role="img"
                                  aria-label="Pie chart jumlah tugas per prioritas">
                                 @foreach ($irisan as $i)
@@ -160,15 +160,15 @@
 
                 <div x-show="items.length" class="mt-1" style="min-height: 13rem">
                     <template x-for="m in tampil" :key="m.nama">
-                        <div class="flex justify-between border-b border-ln py-2 text-sm last:border-0">
-                            <span x-text="m.nama"></span><b x-text="m.jumlah"></b>
+                        <div class="flex justify-between gap-3 border-b border-ln py-2 text-sm last:border-0">
+                            <span class="min-w-0 break-words" x-text="m.nama"></span><b class="shrink-0" x-text="m.jumlah"></b>
                         </div>
                     </template>
                 </div>
 
                 <div class="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-ln pt-3 text-xs text-mu" x-show="items.length > per">
                     <span>Menampilkan <b x-text="(hal - 1) * per + 1"></b>–<b x-text="Math.min(hal * per, items.length)"></b> dari <b x-text="items.length"></b></span>
-                    <div class="flex items-center gap-1">
+                    <div class="flex flex-wrap items-center gap-1">
                         <button type="button" class="btn !px-2.5 !py-1 text-xs" :disabled="hal === 1" :class="hal === 1 ? 'opacity-40' : ''" @click="ke(hal - 1)" aria-label="Halaman sebelumnya">‹</button>
                         <template x-for="n in maks" :key="n">
                             <button type="button" class="btn !px-2.5 !py-1 text-xs" :class="n === hal ? '!bg-br !text-on !border-br' : ''" @click="ke(n)" x-text="n"></button>
@@ -186,7 +186,7 @@
                     <h2 class="font-bold">Ringkasan tugas mingguan</h2>
                     <p class="text-sm text-mu">Berisi tugas belum selesai dengan deadline dalam 7 hari ke depan.</p>
                 </div>
-                <button type="button" class="btn" @click="buatRingkasan()" :disabled="memuatRingkasan"
+                <button type="button" class="btn w-full sm:w-auto" @click="buatRingkasan()" :disabled="memuatRingkasan"
                         x-text="memuatRingkasan ? 'Memuat ringkasan…' : 'Ringkasan Mingguan AI'">Ringkasan Mingguan AI</button>
             </div>
 
@@ -210,7 +210,7 @@
                             <p class="mb-2 text-sm" x-show="hasilRingkasan.ai" x-text="hasilRingkasan.summary"></p>
                             <ol class="list-inside list-decimal space-y-1 text-sm">
                                 <template x-for="(item, idx) in hasilRingkasan.items" :key="idx">
-                                    <li x-text="item.judul + ', ' + item.matkul + ', ' + item.deadline"></li>
+                                    <li class="break-words" x-text="item.judul + ', ' + item.matkul + ', ' + item.deadline"></li>
                                 </template>
                             </ol>
                         </div>
@@ -270,7 +270,7 @@
 
                         <div class="tm-actions">
                             <button type="button" class="tm-btn" @click="info = null">Tutup</button>
-                            <a href="{{ route('tugas.index') }}" class="tm-primary" style="display:grid;place-items:center;text-decoration:none">Buka Daftar Tugas</a>
+                            <a href="{{ route('tugas.index') }}" class="tm-primary flex items-center justify-center px-4 text-center no-underline">Buka Daftar Tugas</a>
                         </div>
                     </div>
                 </template>

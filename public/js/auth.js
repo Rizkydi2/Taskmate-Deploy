@@ -81,7 +81,7 @@
 
   /* parallax ilustrasi mengikuti mouse (layout desktop) */
   var hero = document.querySelector('.hero'), arch = document.querySelector('.arch');
-  var desk = window.matchMedia('(min-aspect-ratio: 6/5) and (hover: hover)');
+  var desk = window.matchMedia('(min-width: 900px) and (min-height: 580px) and (min-aspect-ratio: 6/5) and (hover: hover)');
   if (!reduce && hero && arch) {
     window.addEventListener('pointermove', function (e) {
       if (!desk.matches || e.pointerType === 'touch') return;

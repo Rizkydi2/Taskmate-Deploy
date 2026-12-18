@@ -174,7 +174,7 @@
                         @if ($galat('tag')) <p class="tm-er">{{ $galat('tag') }}</p> @endif
                         @if ($galat('tag.*')) <p class="tm-er">{{ $galat('tag.*') }}</p> @endif
 
-                        <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px">
                             <button type="button" class="tm-btn tm-btn--sm tm-btn--ai" @click="mintaSaran()" :disabled="memuat">
                                 <i class="ti ti-sparkles"></i> Saran Tag AI
                             </button>

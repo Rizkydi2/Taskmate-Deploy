@@ -1,5 +1,5 @@
 <footer class="{{ $mt ?? 'mt-16' }} bg-hd text-white">
-    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-10 md:grid-cols-3">
+    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 sm:py-10 md:grid-cols-3">
         <div>
             <p class="font-head text-2xl font-bold">TaskMate</p>
             <p class="mt-2 max-w-xs text-sm opacity-80">Aplikasi manajemen tugas kuliah dengan saran AI yang tetap kamu kendalikan.</p>

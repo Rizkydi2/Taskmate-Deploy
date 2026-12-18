@@ -3,9 +3,9 @@
 @section('title', 'Daftar Tugas – TaskMate')
 
 @section('content')
-    <div class="mx-auto max-w-6xl px-4 py-8" x-data="{ hapusUrl: null }">
-        <div class="flex items-center justify-between">
-            <h1 class="font-head text-3xl font-bold">Daftar Tugas</h1>
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8" x-data="{ hapusUrl: null }">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1 class="font-head text-2xl font-bold sm:text-3xl">Daftar Tugas</h1>
             <a class="btn bp" href="{{ route('tugas.tambah') }}">+ Tambah Tugas</a>
         </div>
 
@@ -13,16 +13,16 @@
         <form method="GET" action="{{ route('tugas.index') }}" class="card mt-5">
             <h2 class="mb-3 font-bold">Filter dan urutan</h2>
 
-            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                <div>
+            <div class="grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+                <div class="min-w-0">
                     <label class="lb">Deadline dari</label>
                     <input type="date" name="dari" value="{{ request('dari') }}" class="inp">
                 </div>
-                <div>
+                <div class="min-w-0">
                     <label class="lb">Deadline sampai</label>
                     <input type="date" name="sampai" value="{{ request('sampai') }}" class="inp">
                 </div>
-                <div>
+                <div class="min-w-0">
                     <label class="lb">Status</label>
                     <select name="status" class="inp">
                         <option value="">Semua status</option>
@@ -31,7 +31,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div>
+                <div class="min-w-0">
                     <label class="lb">Mata kuliah</label>
                     <select name="matkul" class="inp">
                         <option value="">Semua mata kuliah</option>
@@ -40,7 +40,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div>
+                <div class="min-w-0">
                     <label class="lb">Prioritas</label>
                     <select name="prioritas" class="inp">
                         <option value="">Semua prioritas</option>
@@ -52,7 +52,7 @@
             </div>
 
             <div class="mt-3 grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]">
-                <div>
+                <div class="min-w-0">
                     <label class="lb">Urutkan berdasarkan</label>
                     <select name="urut" class="inp">
                         @foreach (['d' => 'Deadline', 's' => 'Status', 'c' => 'Mata kuliah', 'p' => 'Prioritas'] as $v => $l)
@@ -60,16 +60,16 @@
                         @endforeach
                     </select>
                 </div>
-                <div>
+                <div class="min-w-0">
                     <label class="lb">Arah</label>
                     <select name="arah" class="inp">
                         <option value="n" @selected(request('arah', 'n') === 'n')>Naik</option>
                         <option value="d" @selected(request('arah') === 'd')>Turun</option>
                     </select>
                 </div>
-                <div class="flex gap-2">
-                    <button type="submit" class="btn bp">Terapkan</button>
-                    <a href="{{ route('tugas.index') }}" class="btn">Reset</a>
+                <div class="flex flex-wrap gap-2 sm:col-span-2 lg:col-span-1">
+                    <button type="submit" class="btn bp flex-1 sm:flex-none">Terapkan</button>
+                    <a href="{{ route('tugas.index') }}" class="btn flex-1 sm:flex-none">Reset</a>
                 </div>
             </div>
 
@@ -231,10 +231,10 @@
         @endforeach
     </div>
 @else
-    <div class="card mt-4 p-8 text-center text-sm text-mu">
+    <div class="card mt-4 p-6 text-center text-sm text-mu sm:p-8">
         @if ($totalSemua > 0)
-            Tidak ada tugas yang sesuai dengan filter.
-            <a href="{{ route('tugas.index') }}" class="btn ml-2">Reset</a>
+            <span>Tidak ada tugas yang sesuai dengan filter.</span>
+            <a href="{{ route('tugas.index') }}" class="btn mt-3 sm:ml-2 sm:mt-0">Reset</a>
         @else
             Belum ada tugas. Tambahkan tugas pertamamu.
         @endif

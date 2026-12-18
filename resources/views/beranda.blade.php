@@ -39,46 +39,46 @@
     @endphp
 
     {{-- ================= HEADER ================= --}}
-    <header class="flex shrink-0 items-center justify-between px-5 py-5 sm:px-10 lg:px-14">
-        <a href="{{ route('beranda') }}" class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-[#0b1020] sm:gap-2.5 sm:text-xl">
-            <x-logo ukuran="h-9 w-9" />TaskMate
+    <header class="flex shrink-0 items-center justify-between gap-3 px-4 py-4 sm:px-10 sm:py-5 lg:px-14">
+        <a href="{{ route('beranda') }}" class="flex shrink-0 items-center gap-2 text-lg font-extrabold tracking-tight text-[#0b1020] sm:gap-2.5 sm:text-xl">
+            <x-logo ukuran="h-8 w-8 sm:h-9 sm:w-9" />TaskMate
         </a>
 
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2 sm:gap-2.5">
             <a href="{{ route('masuk') }}"
-               class="whitespace-nowrap rounded-lg border-b-[3px] border-[#b9cdf5] bg-[#dce8ff] px-3 py-2 text-sm font-semibold text-[#2f6fe0] transition hover:translate-y-px hover:border-b-2 sm:px-4">
+               class="whitespace-nowrap rounded-lg border-b-[3px] border-[#b9cdf5] bg-[#dce8ff] px-3 py-2 text-xs font-semibold text-[#2f6fe0] transition hover:translate-y-px hover:border-b-2 sm:px-4 sm:text-sm">
                 Masuk
             </a>
             <a href="{{ route('daftar') }}"
-               class="whitespace-nowrap rounded-lg border-b-[3px] border-[#1d3f8f] bg-[#2f6fe0] px-3 py-2 text-sm font-semibold text-white transition hover:translate-y-px hover:border-b-2 sm:px-4">
+               class="whitespace-nowrap rounded-lg border-b-[3px] border-[#1d3f8f] bg-[#2f6fe0] px-3 py-2 text-xs font-semibold text-white transition hover:translate-y-px hover:border-b-2 sm:px-4 sm:text-sm">
                 Daftar<span class="hidden sm:inline">&nbsp;gratis</span>
             </a>
         </div>
     </header>
 
     {{-- ================= HERO ================= --}}
-    <section class="shrink-0 px-5 pt-4 text-center sm:pt-8">
-        <h1 class="mx-auto max-w-4xl text-[2.35rem] font-extrabold leading-[1.06] tracking-tight text-[#0b1020] sm:text-6xl lg:text-[4.4rem] [@media(max-height:780px)]:lg:text-[3.3rem]">
+    <section class="shrink-0 px-4 pt-3 text-center sm:px-5 sm:pt-8">
+        <h1 class="mx-auto max-w-4xl text-[clamp(1.75rem,7.2vw,2.5rem)] font-extrabold leading-[1.08] tracking-tight text-[#0b1020] sm:text-5xl md:text-6xl lg:text-[4.4rem] [@media(max-height:780px)]:lg:text-[3.3rem]">
             Tugas kuliah beres,<br class="hidden sm:block">
             tanpa drama deadline.
-            <span class="ml-1 inline-grid h-12 w-12 -rotate-6 place-items-center rounded-2xl bg-white align-middle shadow-[0_8px_22px_rgba(30,40,90,0.18)] ring-1 ring-black/5 sm:ml-2 sm:h-[4.4rem] sm:w-[4.4rem]">
-                <x-logo ukuran="h-9 w-9 sm:h-[3.3rem] sm:w-[3.3rem]" />
+            <span class="ml-1 inline-grid h-10 w-10 -rotate-6 place-items-center rounded-2xl bg-white align-middle shadow-[0_8px_22px_rgba(30,40,90,0.18)] ring-1 ring-black/5 sm:ml-2 sm:h-[4.4rem] sm:w-[4.4rem]">
+                <x-logo ukuran="h-7 w-7 sm:h-[3.3rem] sm:w-[3.3rem]" />
             </span>
         </h1>
 
-        <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#2a2f45] sm:text-lg [@media(max-height:780px)]:mt-3 [@media(max-height:780px)]:sm:text-base">
+        <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#2a2f45] sm:mt-5 sm:text-lg [@media(max-height:780px)]:mt-3 [@media(max-height:780px)]:sm:text-base">
             Catat, filter, dan prioritaskan semua tugasmu di satu tempat. Saran AI membantu memberi tag dan prioritas, tetapi kamu yang memutuskan sebelum apa pun tersimpan.
         </p>
 
         <a href="{{ route('daftar') }}"
-           class="mt-6 inline-block rounded-lg border-b-[3px] border-[#1d3f8f] bg-[#2f6fe0] px-6 py-3 text-base font-semibold text-white transition hover:translate-y-px hover:border-b-2 [@media(max-height:780px)]:mt-4">
+           class="mt-5 inline-block rounded-lg border-b-[3px] border-[#1d3f8f] bg-[#2f6fe0] px-5 py-2.5 text-sm font-semibold text-white transition hover:translate-y-px hover:border-b-2 sm:mt-6 sm:px-6 sm:py-3 sm:text-base [@media(max-height:780px)]:mt-4">
             Buat akun gratis
         </a>
     </section>
 
     {{-- ================= PANGGUNG: MOCKUP + KARAKTER =================
          Mengisi sisa tinggi layar; bagian bawah mockup terpotong tepi layar (seperti referensi). --}}
-    <section class="relative mx-auto mt-10 min-h-[380px] w-[min(1000px,92vw)] flex-1 sm:mt-14 md:w-[min(1000px,76vw)] [@media(max-height:780px)]:sm:mt-9"
+    <section class="relative mx-auto mt-8 min-h-[340px] w-[min(1000px,94vw)] flex-1 sm:mt-14 md:w-[min(1000px,76vw)] [@media(max-height:780px)]:sm:mt-9"
              style="--sw: min(1000px, 76vw)">
 
         {{-- ===== KARAKTER =====
@@ -163,17 +163,17 @@
 
                 {{-- ===== Isi dashboard ===== --}}
                 <div class="min-w-0 flex-1 p-3 md:pl-1 md:pr-4 md:pt-4">
-                    <div class="flex items-center justify-between">
-                        <p class="text-[22px] font-bold leading-none text-[#17181c]">Dashboard</p>
-                        <span class="rounded-full bg-[#1c1d21] px-3.5 py-2 text-[11px] font-semibold text-white">+ Tambah Tugas</span>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-[18px] font-bold leading-none text-[#17181c] sm:text-[22px]">Dashboard</p>
+                        <span class="rounded-full bg-[#1c1d21] px-3 py-1.5 text-[10px] font-semibold text-white sm:px-3.5 sm:py-2 sm:text-[11px]">+ Tambah Tugas</span>
                     </div>
 
                     {{-- Kartu statistik --}}
-                    <div class="mt-4 grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5">
+                    <div class="mt-3.5 grid grid-cols-2 gap-2 sm:mt-4 sm:grid-cols-3 lg:grid-cols-5">
                         @foreach ($statistik as $s)
-                            <div class="rounded-xl border border-[#e9eaee] bg-white p-3 shadow-[0_1px_2px_rgba(20,22,28,0.05)]">
+                            <div class="rounded-xl border border-[#e9eaee] bg-white p-2.5 shadow-[0_1px_2px_rgba(20,22,28,0.05)] sm:p-3 {{ $loop->last ? 'col-span-2 sm:col-span-1' : '' }}">
                                 <p class="text-[10px] text-[#7c808b]">{{ $s['label'] }}</p>
-                                <p class="mt-0.5 text-[26px] font-bold leading-tight {{ $s['kelas'] ? 'text-[#eb5757]' : 'text-[#17181c]' }}">{{ $s['angka'] }}</p>
+                                <p class="mt-0.5 text-[22px] font-bold leading-tight sm:text-[26px] {{ $s['kelas'] ? 'text-[#eb5757]' : 'text-[#17181c]' }}">{{ $s['angka'] }}</p>
                             </div>
                         @endforeach
                     </div>
@@ -183,7 +183,7 @@
                         <div class="rounded-xl border border-[#e9eaee] bg-white p-3.5">
                             <p class="text-[12px] font-bold text-[#17181c]">Jumlah tugas per prioritas</p>
                             @foreach (['High', 'Medium', 'Low'] as $p)
-                                <div class="flex justify-between border-b border-[#e9eaee] py-1.5 text-[11px] text-[#17181c] last:border-0">
+                                <div class="flex justify-between gap-2 border-b border-[#e9eaee] py-1.5 text-[11px] text-[#17181c] last:border-0">
                                     <span>{{ $p }}</span><b>{{ $perPrioritas[$p] ?? 0 }}</b>
                                 </div>
                             @endforeach
@@ -192,8 +192,8 @@
                         <div class="rounded-xl border border-[#e9eaee] bg-white p-3.5">
                             <p class="text-[12px] font-bold text-[#17181c]">Belum selesai per mata kuliah</p>
                             @foreach ($perMatkul as $matkul => $jumlah)
-                                <div class="flex justify-between border-b border-[#e9eaee] py-1.5 text-[11px] text-[#17181c] last:border-0">
-                                    <span>{{ $matkul }}</span><b>{{ $jumlah }}</b>
+                                <div class="flex justify-between gap-2 border-b border-[#e9eaee] py-1.5 text-[11px] text-[#17181c] last:border-0">
+                                    <span class="truncate">{{ $matkul }}</span><b class="shrink-0">{{ $jumlah }}</b>
                                 </div>
                             @endforeach
                         </div>
@@ -201,8 +201,8 @@
 
                     {{-- Ringkasan mingguan --}}
                     <div class="mt-2.5 rounded-xl border border-[#e9eaee] bg-white p-3.5">
-                        <div class="flex items-center justify-between gap-3">
-                            <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+                            <div class="min-w-0">
                                 <p class="text-[12px] font-bold text-[#17181c]">Ringkasan tugas mingguan</p>
                                 <p class="text-[10px] text-[#7c808b]">Berisi tugas belum selesai dengan deadline dalam 7 hari ke depan.</p>
                             </div>

@@ -261,7 +261,7 @@
   .nm-divider { margin: 10px 4px; }
   .nm-item { padding: 9px 12px; margin-bottom: 3px; }
 
-  /* daftar mata kuliah selalu punya tinggi minimal (±4 item); jika layar terlalu pendek, seluruh laci ikut bisa digulir */
-  .nm-group-matkul .nm-matkul-list { min-height: 11rem; }
-  .nm-sidebar > .nm-group-matkul { flex: 1 1 auto; }
+  /* daftar mata kuliah selalu punya tinggi minimal; jika layar pendek, seluruh laci ikut bisa digulir */
+  .nm-group-matkul .nm-matkul-list { min-height: 7rem; max-height: 15rem; }
+  .nm-sidebar > .nm-group-matkul { flex: 1 0 auto; overflow: visible; }
 }

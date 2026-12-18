@@ -100,27 +100,35 @@
     </div>
 
     <style>
-        .mdl-overlay{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:20px;background:rgba(11,16,32,.52);backdrop-filter:blur(4px)}
-        .mdl-overlay.is-open{display:grid}
-        .mdl-card{position:relative;width:100%;max-width:440px;padding:28px;border-radius:20px;background:#fff;box-shadow:0 24px 60px rgba(11,16,32,.25);font-family:'Rubik',sans-serif;color:#17181c}
+        .mdl-overlay{position:fixed;inset:0;z-index:100;display:none;overflow-y:auto;padding:16px;background:rgba(11,16,32,.52);backdrop-filter:blur(4px)}
+        .mdl-overlay.is-open{display:flex;align-items:center;justify-content:center}
+        .mdl-card{position:relative;margin:auto;width:100%;max-width:440px;padding:28px;border-radius:20px;background:#fff;box-shadow:0 24px 60px rgba(11,16,32,.25);font-family:'Rubik',sans-serif;color:#17181c}
         .mdl-close{position:absolute;top:14px;right:16px;border:0;background:transparent;font-size:26px;line-height:1;color:#6f7683;cursor:pointer;padding:4px 8px;border-radius:8px}
         .mdl-close:hover{background:#f1f4f9;color:#17181c}
-        .mdl-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-right:24px}
+        .mdl-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-right:28px}
+        .mdl-head img{flex-shrink:0}
         .mdl-head h2{margin:0 0 4px;font-family:'Lexend',sans-serif;font-size:20px;font-weight:700;color:#0b1020}
         .mdl-head p{margin:0;font-size:13px;line-height:1.45;color:#5c6475}
         .mdl-alert{margin-bottom:14px;padding:10px 12px;border-radius:10px;background:#fff1f1;border:1px solid #f7c6c6;color:#c93232;font-size:13px}
         .mdl-group{margin-bottom:14px}
         .mdl-group label{display:block;margin-bottom:6px;font-size:13px;font-weight:600;color:#2b3140}
-        .mdl-group input{width:100%;box-sizing:border-box;padding:11px 14px;border:1.5px solid #d5dceb;border-radius:12px;font:inherit;font-size:14px;outline:none;transition:border-color .15s}
+        .mdl-group input{width:100%;box-sizing:border-box;padding:11px 14px;border:1.5px solid #d5dceb;border-radius:12px;font:inherit;font-size:16px;outline:none;transition:border-color .15s}
         .mdl-group input:focus{border-color:#2f6fe0}
         .mdl-err{display:block;margin-top:5px;font-size:12px;color:#c93232}
-        .mdl-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+        .mdl-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}
         .mdl-cancel,.mdl-submit{padding:11px 18px;border-radius:12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:0}
         .mdl-cancel{background:#eef2f8;color:#2b3140}
         .mdl-cancel:hover{background:#e2e8f2}
         .mdl-submit{background:#2f6fe0;color:#fff}
         .mdl-submit:hover{background:#245bc2}
         .mdl-submit:disabled{opacity:.65;cursor:wait}
+        @media (max-width:480px){
+            .mdl-card{padding:22px 18px;border-radius:16px}
+            .mdl-head{align-items:flex-start;gap:12px}
+            .mdl-head h2{font-size:18px}
+            .mdl-actions{flex-direction:column-reverse}
+            .mdl-cancel,.mdl-submit{width:100%;text-align:center}
+        }
     </style>
 
     <script>

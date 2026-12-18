@@ -59,6 +59,7 @@
 /* ---------- Form ---------- */
 .tm-form { display: flex; flex-direction: column; gap: 16px; }
 .tm-grid { display: grid; gap: 16px; }
+.tm-grid > div { min-width: 0; }
 @media (min-width: 560px) { .tm-grid { grid-template-columns: 1fr 1fr; } }
 
 .tm-lb { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--ink); }
@@ -86,7 +87,10 @@ textarea.tm-inp { padding: 10px 14px; resize: vertical; line-height: 1.5; }
 .tm-sel i { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--mu); }
 
 .tm-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 10px; }
-.tm-tags input { flex: 1; min-width: 8rem; border: 0; background: transparent; outline: none; font: inherit; font-size: 14px; color: var(--ink); height: 30px; }
+.tm-tags input { flex: 1; min-width: 6rem; border: 0; background: transparent; outline: none; font: inherit; font-size: 14px; color: var(--ink); height: 30px; }
+@media (max-width: 639px) {
+  .tm-inp, .tm-tags input { font-size: 16px; }
+}
 .tm-chip {
   display: inline-flex; align-items: center; gap: 2px;
   padding: 3px 4px 3px 10px; border-radius: 999px;
@@ -124,8 +128,11 @@ textarea.tm-inp { padding: 10px 14px; resize: vertical; line-height: 1.5; }
 }
 .tm-primary:hover { opacity: .92; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 22px rgba(0, 0, 0, .28); }
 .tm-primary:active { transform: scale(.985); }
-.tm-actions { display: flex; gap: 10px; margin-top: 4px; }
+.tm-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
 .tm-actions .tm-btn { min-height: 46px; }
+@media (max-width: 420px) {
+  .tm-actions .tm-primary, .tm-actions .tm-btn { flex: 1 1 auto; }
+}
 
 /* ---------- Panel Tinjau Saran AI (di sebelah popup) ---------- */
 .tm-side {
@@ -150,7 +157,10 @@ textarea.tm-inp { padding: 10px 14px; resize: vertical; line-height: 1.5; }
   .tm-side.is-open { width: 436px; transform: none; }
 }
 
-.tm-card--side { max-width: 420px; padding: 22px 22px 20px; border: 2px solid var(--br); }
+.tm-card--side { max-width: 480px; margin: 0 auto; padding: 22px 22px 20px; border: 2px solid var(--br); }
+@media (min-width: 1024px) {
+  .tm-card--side { max-width: 420px; margin: 0; }
+}
 .tm-card--side::before { height: 120px; }
 .tm-side-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
 .tm-side-head h3 { margin: 0; flex: 1; font-size: 16px; font-weight: 700; }
@@ -246,3 +256,23 @@ textarea.tm-inp { padding: 10px 14px; resize: vertical; line-height: 1.5; }
 .tm-detail-actions .tm-btn { flex: 0 0 auto; text-decoration: none; }
 .tm-detail-link { display: block; margin-top: 12px; text-align: center; font-size: 12px; color: var(--mu); }
 .tm-detail-link:hover { color: var(--ink); }
+
+/* ---------- Penyesuaian mobile kecil (<= 520px) ---------- */
+@media (max-width: 520px) {
+  .tm-info-row { flex-wrap: wrap; gap: 8px 10px; }
+  .tm-info-side {
+    flex-direction: row; align-items: center; justify-content: space-between;
+    width: 100%; padding-left: 20px; white-space: normal;
+  }
+}
+@media (max-width: 480px) {
+  .tm-overlay { padding: 16px 12px; }
+  .tm-card { padding: 22px 18px 20px; border-radius: 22px; }
+  .tm-icon { width: 54px; height: 54px; font-size: 24px; }
+  .tm-title { margin-top: 14px; font-size: 19px; }
+  .tm-info-num { font-size: 28px; }
+}
+@media (max-width: 420px) {
+  .tm-detail-actions form { flex: 1 1 100%; }
+  .tm-detail-actions .tm-btn { flex: 1 1 auto; }
+}

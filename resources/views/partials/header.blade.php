@@ -53,12 +53,12 @@
 @else
     {{-- ===== Header halaman publik (beranda, masuk, daftar) ===== --}}
     <header class="sticky z-20 bg-hd text-white" style="top:env(safe-area-inset-top,0px)">
-        <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-            <a href="{{ route('beranda') }}" class="flex items-center gap-2 font-head text-xl font-bold text-white">
-                <x-logo ukuran="h-11 w-11" />TaskMate
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
+            <a href="{{ route('beranda') }}" class="flex items-center gap-2 font-head text-lg font-bold text-white sm:text-xl">
+                <x-logo ukuran="h-9 w-9 sm:h-11 sm:w-11" />TaskMate
             </a>
 
-            <nav class="mx-auto hidden gap-1 sm:flex">
+            <nav class="order-3 flex w-full justify-center gap-1 border-t border-white/10 pt-2 sm:order-none sm:mx-auto sm:w-auto sm:border-0 sm:pt-0">
                 <a href="{{ route('dashboard') }}" class="{{ $nv(request()->routeIs('dashboard')) }}">Dashboard</a>
                 <a href="{{ route('tugas.index') }}" class="{{ $nv(request()->routeIs('tugas.*')) }}">Tugas</a>
             </nav>
