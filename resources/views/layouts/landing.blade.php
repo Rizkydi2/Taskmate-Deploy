@@ -6,7 +6,7 @@
 
     {{-- Halaman penuh layar, tanpa bingkai & latar luar.
          Gradasi putih → biru ada di baris "bg-[linear-gradient...]" (hapus baris itu bila ingin polos putih) --}}
-    <div class="flex min-h-[100dvh] flex-col overflow-x-hidden
+    <div class="flex min-h-[100dvh] flex-col overflow-x-clip
                 bg-[linear-gradient(180deg,#ffffff_0%,#ffffff_55%,#e3ebff_72%,#8fa9f2_88%,#2f6fe0_100%)]"
          style="font-family:'Plus Jakarta Sans','Exo 2',ui-sans-serif,system-ui,sans-serif">
         @yield('content')

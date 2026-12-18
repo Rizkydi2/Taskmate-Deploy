@@ -77,8 +77,8 @@
     </section>
 
     {{-- ================= PANGGUNG: MOCKUP + KARAKTER =================
-         Mengisi sisa tinggi layar; bagian bawah mockup terpotong tepi layar (seperti referensi). --}}
-    <section class="relative mx-auto mt-14 min-h-[340px] w-[min(1000px,76vw)] flex-1 sm:mt-16 [@media(max-height:780px)]:sm:mt-11"
+         Di mobile: tinggi penuh sesuai isi mockup agar tidak terpotong; di md+: mengisi sisa layar & terpotong rapi di tepi bawah. --}}
+    <section class="relative mx-auto mt-14 w-[min(1000px,76vw)] sm:mt-16 md:min-h-[380px] md:flex-1 [@media(max-height:780px)]:sm:mt-11"
              style="--sw: min(1000px, 76vw)">
 
         {{-- ===== KARAKTER =====
@@ -120,7 +120,7 @@
         @endif
 
         {{-- MOCKUP DASHBOARD (hanya tampilan contoh: tidak bisa diklik, disembunyikan dari pembaca layar) --}}
-        <div class="pointer-events-none absolute inset-0 z-10 select-none overflow-hidden rounded-t-2xl border border-b-0 border-[#bfcdf0] bg-[#eef0f3] text-left shadow-[0_-10px_50px_-14px_rgba(47,111,224,0.4)]"
+        <div class="pointer-events-none relative z-10 mb-6 select-none overflow-hidden rounded-2xl border border-[#bfcdf0] bg-[#eef0f3] text-left shadow-[0_-10px_50px_-14px_rgba(47,111,224,0.4)] md:absolute md:inset-0 md:mb-0 md:rounded-b-none md:border-b-0"
              aria-hidden="true" inert>
 
             {{-- Bilah atas gelap --}}
