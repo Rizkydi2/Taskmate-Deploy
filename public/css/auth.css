@@ -128,8 +128,9 @@ button,input{font-family:inherit}
 .register .switch{margin-top:calc(15*var(--s))}
 .login{--btn-gap:calc(32*var(--s))}
 .register{--btn-gap:calc(68*var(--s))}
-.login .hero{top:calc(97*var(--s));width:calc(251*var(--s));left:calc(50% - 127.5*var(--s))}
-.register .hero{top:calc(122*var(--s));width:calc(300*var(--s));left:calc(50% - 122.5*var(--s))}
+.login .mtitle,.register .mtitle{top:calc(68*var(--s))}
+.login .hero{top:calc(134*var(--s));width:calc(220*var(--s));left:calc(50% - 110*var(--s))}
+.register .hero{top:calc(134*var(--s));width:calc(280*var(--s));left:calc(50% - 114*var(--s))}
 
 /* ================= DESKTOP / LANDSCAPE – frame 1728 x 940 ================= */
 @media (min-width:900px) and (min-height:580px) and (min-aspect-ratio:6/5){

@@ -78,35 +78,43 @@
 
     {{-- ================= PANGGUNG: MOCKUP + KARAKTER =================
          Mengisi sisa tinggi layar; bagian bawah mockup terpotong tepi layar (seperti referensi). --}}
-    <section class="relative mx-auto mt-8 min-h-[340px] w-[min(1000px,94vw)] flex-1 sm:mt-14 md:w-[min(1000px,76vw)] [@media(max-height:780px)]:sm:mt-9"
+    <section class="relative mx-auto mt-14 min-h-[340px] w-[min(1000px,76vw)] flex-1 sm:mt-16 [@media(max-height:780px)]:sm:mt-11"
              style="--sw: min(1000px, 76vw)">
 
         {{-- ===== KARAKTER =====
              Semua ukuran/posisi memakai --sw (= lebar mockup), jadi ikut mengecil/membesar bersama mockup.
              Keduanya berada DI BELAKANG mockup (z-0): tubuhnya "terselip" di balik tepi mockup, persis desain referensi.
-             Hanya tampil di layar ≥768px (md). Atur angka di atribut style bila perlu:
-               width = ukuran, top = naik/turun (negatif = di atas tepi mockup), right/left = geser --}}
+             Tampil di semua ukuran layar (mobile hingga desktop). --}}
+
+        <style>
+            .tm-k-kanan { width: calc(var(--sw) * .52); right: calc(var(--sw) * -.115); top: calc(var(--sw) * -.11); }
+            .tm-k-kanan-ph { height: calc(var(--sw) * .27); }
+            .tm-k-kiri { width: calc(var(--sw) * .42); left: calc(var(--sw) * -.135); top: calc(var(--sw) * .10); }
+            .tm-k-kiri-ph { height: calc(var(--sw) * .18); }
+            @media (min-width: 768px) {
+                .tm-k-kanan { width: calc(var(--sw) * .50); right: calc(var(--sw) * -.125); top: calc(var(--sw) * -.098); }
+                .tm-k-kanan-ph { height: calc(var(--sw) * .26); }
+                .tm-k-kiri { width: calc(var(--sw) * .40); left: calc(var(--sw) * -.15); top: calc(var(--sw) * .12); }
+                .tm-k-kiri-ph { height: calc(var(--sw) * .17); }
+            }
+        </style>
 
         {{-- Karakter kanan: kepala di atas tepi atas mockup, kaki menjulur keluar di sisi kanan --}}
         @if ($karakterKanan)
             <img src="{{ $karakterKanan }}" alt="" aria-hidden="true" draggable="false"
-                 class="pointer-events-none absolute z-0 hidden max-w-none select-none md:block"
-                 style="width: calc(var(--sw) * .50); right: calc(var(--sw) * -.125); top: calc(var(--sw) * -.098)">
+                 class="tm-k-kanan pointer-events-none absolute z-0 max-w-none select-none">
         @elseif ($tampilPlaceholder)
-            <div class="absolute z-0 hidden items-center justify-center rounded-2xl border-2 border-dashed border-[#2f6fe0]/50 p-2 text-center text-[10px] text-[#2f6fe0] md:flex"
-                 style="width: calc(var(--sw) * .50); height: calc(var(--sw) * .26); right: calc(var(--sw) * -.125); top: calc(var(--sw) * -.098)">
+            <div class="tm-k-kanan tm-k-kanan-ph absolute z-0 flex items-center justify-center rounded-2xl border-2 border-dashed border-[#2f6fe0]/50 p-2 text-center text-[10px] text-[#2f6fe0]">
                 Taruh karakter-kanan.webp di public/images/karakter/
             </div>
         @endif
 
-        {{-- Karakter kiri: hanya kepala + ponsel yang mengintip dari balik tepi kiri mockup --}}
+        {{-- Karakter kiri: kepala + ponsel yang mengintip dari balik tepi kiri mockup --}}
         @if ($karakterKiri)
             <img src="{{ $karakterKiri }}" alt="" aria-hidden="true" draggable="false"
-                 class="pointer-events-none absolute z-0 hidden max-w-none select-none md:block"
-                 style="width: calc(var(--sw) * .40); left: calc(var(--sw) * -.15); top: calc(var(--sw) * .12)">
+                 class="tm-k-kiri pointer-events-none absolute z-0 max-w-none select-none">
         @elseif ($tampilPlaceholder)
-            <div class="absolute z-0 hidden items-center justify-center rounded-2xl border-2 border-dashed border-[#2f6fe0]/50 p-2 text-center text-[10px] text-[#2f6fe0] md:flex"
-                 style="width: calc(var(--sw) * .40); height: calc(var(--sw) * .17); left: calc(var(--sw) * -.15); top: calc(var(--sw) * .12)">
+            <div class="tm-k-kiri tm-k-kiri-ph absolute z-0 flex items-center justify-center rounded-2xl border-2 border-dashed border-[#2f6fe0]/50 p-2 text-center text-[10px] text-[#2f6fe0]">
                 Taruh karakter-kiri.webp di public/images/karakter/
             </div>
         @endif
